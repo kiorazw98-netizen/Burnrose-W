@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Burnrose W Construction delivers quality residential, commercial and industrial construction services across Africa.">
+  <title>Burnrose W Construction | Building with Purpose</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --navy-dark: #091d31;
+      --orange: #e48a32;
+      --orange-light: #f4a45d;
+      --cream: #f7f4ee;
+      --white: #ffffff;
+      --text: #25364a;
+      --muted: #68798a;
+      --line: #dfe5ea;
+      --shadow: 0 18px 50px rgba(9, 29, 49, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    img {
+      image-rendering: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--orange);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      margin-top: 12px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      line-height: 1.08;
+    }
+
+    .header {
+      position: fixed;
+      z-index: 100;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transition: 0.3s ease;
+    }
+
+    .header.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 30px rgba(9, 29, 49, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: height 0.3s ease;
+    }
+
+    .header.scrolled .nav {
+      height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+    }
+
+    .header.scrolled .brand,
+    .header.menu-open .brand {
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .brand-text {
+      display: grid;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .brand-text strong {
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text span {
+      margin-top: 5px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.19em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+      color: var(--white);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .header.scrolled .nav-links {
+      color: var(--navy);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-block: 8px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      padding: 12px 18px;
+      border: 1px solid var(--orange);
+      color: var(--orange) !important;
+    }
+
+    .nav-cta::after {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .header.scrolled .menu-toggle,
+    .header.menu-open .menu-toggle {
+      color: var(--navy);
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      margin: 5px auto;
+      background: currentColor;
+      transition: 0.25s ease;
+    }
+
+    .hero {
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(9, 29, 49, 0.94) 0%, rgba(9, 29, 49, 0.82) 48%, rgba(9, 29, 49, 0.28) 100%),
+        url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=2200&q=92&fm=jpg") center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -95px;
+      width: 330px;
+      height: 330px;
+      border: 70px solid rgba(228, 138, 50, 0.16);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding-top: 70px;
+      color: var(--white);
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin: 18px 0 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.2rem, 7vw, 6.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h1 em {
+      color: var(--orange-light);
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 590px;
+      margin-bottom: 34px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border: 1px solid var(--orange);
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: 0.25s ease;
+    }
+
+    .button:hover {
+      background: var(--orange-light);
+      border-color: var(--orange-light);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: transparent;
+    }
+
+    .button-outline:hover {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .stats-strip {
+      position: absolute;
+      z-index: 3;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat {
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 36px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--orange);
+      border-radius: 50%;
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .about {
+      padding: 120px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 72px;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image-main {
+      height: 520px;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.04) saturate(0.9);
+      border-radius: 2px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image-accent {
+      position: absolute;
+      right: -38px;
+      bottom: -38px;
+      width: 220px;
+      height: 160px;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.05) saturate(0.92);
+      border: 10px solid var(--white);
+    }
+
+    .experience-badge {
+      position: absolute;
+      top: -32px;
+      left: -32px;
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-content: center;
+      border: 8px solid var(--white);
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--white);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .experience-badge strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+    }
+
+    .experience-badge span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .about-copy h2 {
+      margin: 12px 0 22px;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.08;
+    }
+
+    .about-copy p {
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+
+    .values-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .value {
+      padding: 16px 12px;
+      border-top: 3px solid var(--orange);
+      background: var(--cream);
+      color: var(--navy);
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .services {
+      padding: 110px 0;
+      background: var(--cream);
+    }
+
+    .services-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: 28px;
+      color: var(--white);
+      background-position: center;
+      background-size: cover;
+      isolation: isolate;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(9, 29, 49, 0.94), rgba(9, 29, 49, 0.08) 85%);
+      transition: 0.35s ease;
+    }
+
+    .service-card:hover::before {
+      background: linear-gradient(0deg, rgba(9, 29, 49, 0.96), rgba(228, 138, 50, 0.2));
+    }
+
+    .service-card:nth-child(1) {
+      background-image: url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=92&fm=jpg");
+    }
+
+    .service-card:nth-child(2) {
+      background-image: url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=92&fm=jpg");
+    }
+
+    .service-card:nth-child(3) {
+      background-image: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=92&fm=jpg");
+    }
+
+    .service-card:nth-child(4) {
+      background-image: url("https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1200&q=92&fm=jpg");
+    }
+
+    .service-card:nth-child(5) {
+      background-image: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=92&fm=jpg");
+    }
+
+    .service-card:nth-child(6) {
+      background-image: url("https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=1200&q=92&fm=jpg");
+    }
+
+    .service-number {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .service-card h3 {
+      margin-bottom: 8px;
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .service-card p {
+      min-height: 44px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.85rem;
+    }
+
+    .promise {
+      padding: 100px 0;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 2fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .promise h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.08;
+    }
+
+    .promise-items {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .promise-item {
+      padding: 24px 20px;
+      border-left: 2px solid var(--orange);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .promise-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+    }
+
+    .promise-item span {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.82rem;
+    }
+
+    .contact {
+      padding: 110px 0;
+      background:
+        linear-gradient(90deg, rgba(247, 244, 238, 0.97), rgba(247, 244, 238, 0.82)),
+        url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2200&q=92&fm=jpg") center/cover;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 70px;
+    }
+
+    .contact h2 {
+      margin: 12px 0 20px;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.05;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .contact-detail-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--orange);
+      border-radius: 50%;
+      color: var(--orange);
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .contact-detail strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .contact-detail span,
+    .contact-detail a {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 34px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      background: var(--white);
+      color: var(--text);
+      padding: 14px 16px;
+      font: inherit;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: var(--orange);
+    }
+
+    .contact-form textarea,
+    .contact-form .full {
+      grid-column: 1 / -1;
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: fit-content;
+      cursor: pointer;
+    }
+
+    .footer {
+      padding: 44px 0 24px;
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding-bottom: 30px;
+    }
+
+    .footer .brand {
+      color: var(--white);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 0.82rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.76rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 74px;
+        right: 20px;
+        left: 20px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 18px;
+        background: var(--white);
+        color: var(--navy);
+        box-shadow: var(--shadow);
+      }
+
+      .header.menu-open .nav-links {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 13px 10px;
+      }
+
+      .nav-cta {
+        margin-top: 8px;
+        text-align: center;
+      }
+
+      .about-grid,
+      .contact-grid,
+      .promise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        gap: 60px;
+      }
+
+      .about-image {
+        width: calc(100% - 30px);
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .promise-items {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .nav {
+        height: 76px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+      }
+
+      .brand-text strong {
+        font-size: 0.98rem;
+      }
+
+      .hero {
+        min-height: 680px;
+        align-items: flex-start;
+        padding-top: 150px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 15vw, 4.5rem);
+      }
+
+      .hero p {
+        font-size: 0.96rem;
+      }
+
+      .stats-strip {
+        display: none;
+      }
+
+      .about,
+      .services,
+      .promise,
+      .contact {
+        padding: 78px 0;
+      }
+
+      .about-image-main {
+        height: 390px;
+      }
+
+      .about-image-accent {
+        right: -20px;
+        bottom: -24px;
+        width: 150px;
+        height: 120px;
+      }
+
+      .experience-badge {
+        top: -24px;
+        left: -20px;
+        width: 118px;
+        height: 118px;
+      }
+
+      .experience-badge strong {
+        font-size: 2rem;
+      }
+
+      .values-row,
+      .services-grid,
+      .promise-items {
+        grid-template-columns: 1fr;
+      }
+
+      .services-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .service-card {
+        min-height: 280px;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+
+      .contact-form .full {
+        grid-column: auto;
+      }
+
+      .footer-grid,
+      .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Burnrose W Construction home">
+        <span class="brand-mark">BW</span>
+        <span class="brand-text">
+          <strong>Burnrose W</strong>
+          <span>Construction</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#values">Our Values</a></li>
+        <li><a class="nav-cta" href="#contact">Get a Quote</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Built on integrity</span>
+          <h1>Building <em>spaces.</em><br>Creating value.</h1>
+          <p>Quality construction solutions delivered with precision, innovation and care across residential, commercial and industrial projects.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Start a project</a>
+            <a class="button button-outline" href="#services">Explore services</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stats container">
+          <div class="stat">
+            <div class="stat-icon">01</div>
+            <div><strong>Quality Driven</strong><span>Exceptional craftsmanship</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">02</div>
+            <div><strong>Client Focused</strong><span>Solutions built around you</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">03</div>
+            <div><strong>Safety First</strong><span>Health and safety priority</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img class="about-image-main" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=92&fm=jpg" alt="Professional construction team at a building project" loading="lazy">
+          <img class="about-image-accent" src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=700&q=92&fm=jpg" alt="Detailed view of an active construction site" loading="lazy">
+          <div class="experience-badge"><strong>2024</strong><span>Established</span></div>
+        </div>
+
+        <div class="about-copy reveal">
+          <span class="eyebrow">About our company</span>
+          <h2>Construction with purpose and precision.</h2>
+          <p>Burnrose W Construction is a dynamic, black-owned construction company based in Primrose, Germiston. Established in 2024 by Wellcome Mabhena, we deliver exceptional building solutions with integrity and innovation.</p>
+          <p>Our vision is to be a leading construction company renowned for quality and customer satisfaction in Africa and beyond.</p>
+
+          <div class="values-row" id="values">
+            <div class="value">Integrity</div>
+            <div class="value">Quality</div>
+            <div class="value">Innovation</div>
+          </div>
+
+          <a class="button" href="#contact">Work with us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="services-head">
+          <div class="section-heading reveal">
+            <span class="eyebrow">What we do</span>
+            <h2>End-to-end construction solutions.</h2>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-number">01</span>
+            <h3>General Construction</h3>
+            <p>Reliable building services for residential, commercial and industrial projects.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">02</span>
+            <h3>Project Management</h3>
+            <p>Expert planning, coordination and control from concept to completion.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">03</span>
+            <h3>Renovations</h3>
+            <p>Thoughtful refurbishments that improve function, quality and appearance.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">04</span>
+            <h3>Finishing Works</h3>
+            <p>Tiling, ceilings, painting, carpentry and other detailed finishing services.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">05</span>
+            <h3>Property Development</h3>
+            <p>Practical development solutions designed for lasting value and growth.</p>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-number">06</span>
+            <h3>Technical Services</h3>
+            <p>Plumbing, electrical installations, roofing and waterproofing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="container promise-grid">
+        <h2 class="reveal">Our promise to every client.</h2>
+        <div class="promise-items reveal">
+          <div class="promise-item">
+            <strong>Customer Focus</strong>
+            <span>We listen, understand and deliver tailored solutions.</span>
+          </div>
+          <div class="promise-item">
+            <strong>Safety</strong>
+            <span>We prioritize a safe environment for everyone involved.</span>
+          </div>
+          <div class="promise-item">
+            <strong>Teamwork</strong>
+            <span>We collaborate to achieve exceptional results.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Start a conversation</span>
+          <h2>Let’s build something exceptional.</h2>
+          <p>Tell us about your project and our team will help you find the right solution.</p>
+
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">T</div>
+              <div>
+                <strong>Telephone</strong>
+                <a href="tel:+27628638963">062 863 8963</a><br>
+                <a href="tel:+27611370958">061 137 0958</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">@</div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:mabhenawelcome00@gmail.com">mabhenawelcome00@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">A</div>
+              <div>
+                <strong>Office</strong>
+                <span>68B Rietfontein, Primrose, Germiston, 1401</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="project-form">
+          <input type="text" name="name" placeholder="Your name" aria-label="Your name" required>
+          <input type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" required>
+          <input class="full" type="email" name="email" placeholder="Email address" aria-label="Email address" required>
+          <select class="full" name="service" aria-label="Service required">
+            <option value="">Select a service</option>
+            <option>General construction</option>
+            <option>Project management</option>
+            <option>Renovations and refurbishments</option>
+            <option>Finishing works</option>
+            <option>Property development</option>
+            <option>Roofing and waterproofing</option>
+          </select>
+          <textarea class="full" name="message" placeholder="Tell us about your project" aria-label="Project details" required></textarea>
+          <button class="button full" type="submit">Send enquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a class="brand" href="#home" aria-label="Back to top">
+          <span class="brand-mark">BW</span>
+          <span class="brand-text">
+            <strong>Burnrose W</strong>
+            <span>Construction</span>
+          </span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#values">Values</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Burnrose W Construction. All rights reserved.</span>
+        <a href="LICENSE.txt">Website Terms &amp; Usage</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById("header");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const reveals = document.querySelectorAll(".reveal");
+    const form = document.getElementById("project-form");
+
+    function updateHeader() {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+    }
+
+    window.addEventListener("scroll", updateHeader);
+    updateHeader();
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = header.classList.toggle("menu-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        header.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach((element) => observer.observe(element));
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button");
+      button.textContent = "Enquiry ready";
+      setTimeout(() => {
+        button.textContent = "Send enquiry";
+        form.reset();
+      }, 2500);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
